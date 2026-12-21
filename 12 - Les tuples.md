@@ -56,10 +56,24 @@ Console.WriteLine(troisiemeElement);  // Affiche 3.14
 
 #### Modification d'un Tuple
 
-Les tuples sont immuables, ce qui signifie que vous ne pouvez pas modifier leurs valeurs une fois qu'ils sont créés. Cependant, vous pouvez créer un nouveau tuple avec des valeurs mises à jour.
+Cela dépend de la façon dont le tuple a été créé.
+
+##### À l'aide de la Syntaxe de Tuple
+
+Vous pouvez modifier les éléments d'un tuple après sa création, via `Item1`, `Item2`, ... ou via leur nom :
 
 ```csharp
-(int, string, int) monTupleModifie = (premierElement, "Bonsoir", troisiemeElement);
+monTupleParSyntaxe.Item2 = "Bonsoir";
+monTupleNommé.str = "Bonsoir";
+```
+
+##### À l'aide de la Classe `Tuple`
+
+Ces tuples sont immuables, ce qui signifie que vous ne pouvez pas modifier leurs valeurs une fois qu'ils sont créés. Cependant, vous pouvez créer un nouveau tuple avec des valeurs mises à jour :
+
+```csharp
+// monTupleParClasse.Item2 = "Bonsoir"; // Erreur de compilation !
+Tuple<int, string, double> monTupleModifie = Tuple.Create(monTupleParClasse.Item1, "Bonsoir", monTupleParClasse.Item3);
 ```
 
 ### Exercices sur les Tuples
